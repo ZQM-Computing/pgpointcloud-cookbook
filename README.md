@@ -122,3 +122,38 @@ Maintained independently by ZQM Computing. The documented fleet target is pgPoin
 ## License
 
 MIT — see [LICENSE](LICENSE). PostgreSQL, PostGIS, pgPointCloud, PDAL, and datasets retain their own terms.
+
+## Validation
+
+The workflow checks Bash syntax, compiles tests, and runs SQL/documentation contract tests. It does not connect to a live PostgreSQL server or prove PostGIS/pgPointCloud extension availability. Pattern 01's `verify.sh` is the operator-side live check; it requires PGHOST, PGDATABASE, and PGUSER and reports installed extension versions. The known pgPointCloud 1.2.5 `PC_MakePoint` constructor defect remains an explicit constraint; do not replace the documented PDAL-ingest direction with SQL point construction.
+
+## Coordinate reference systems and spatial semantics
+
+pgPointCloud stores point-cloud data and does not automatically make source coordinate semantics correct. Preserve the LAS/LAZ source CRS, axis order, horizontal units, vertical datum/units, scale/offset, and point classification through PDAL ingest. Confirm the stored patch metadata and database SRID before spatial queries. The extension verification pattern does not ingest or transform points and establishes no dataset CRS.
+
+## Data provenance and licensing
+
+Pattern 01 reads PostgreSQL extension metadata and uses no point-cloud fixture. Planned ingest/query patterns must identify the source file/provider, acquisition date, license, checksum, CRS/vertical datum, classification, and processing lineage. Do not treat extension presence as evidence that any LiDAR dataset has been loaded. Repository code is MIT-licensed; PostgreSQL, PostGIS, pgPointCloud, PDAL, codecs, and datasets retain their own terms.
+
+## Performance and operational limits
+
+No patch ingest, query, compression, index, storage, or point-count benchmark is implemented. The extension check proves only extension presence/version on the target database. The README explicitly documents the constructor defect in the fleet build. Do not infer ingest capability or query performance until PDAL-driven patch creation and representative patch queries are tested on the exact extension/database versions.
+
+## Security
+
+Use a least-privilege database role for verification and separate administrative approval for extension installation/upgrades. Supply credentials through `PGPASSFILE` or managed secret injection; never place passwords in command-line arguments, committed files, or logs. Restrict database network access and review point-cloud coordinates for sensitive infrastructure or personal-location data. The runner uses `psql --no-psqlrc -X` and `ON_ERROR_STOP`; this improves deterministic execution but is not a substitute for database authorization.
+
+## Relationships
+
+- **Ingest dependency:** [PDAL cookbook](https://github.com/ZQM-Computing/pdal-cookbook) documents point-cloud pipelines; PDAL ingest is the intended route around the known SQL constructor defect.
+- **Spatial database foundation:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) documents PostgreSQL/PostGIS patterns.
+- **Visualization/inspection:** [CloudCompare cookbook](https://github.com/ZQM-Computing/cloudcompare-cookbook) documents an adjacent point-cloud toolchain; no automatic data flow is established.
+- **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. The documented fleet target is pgPointCloud 1.2.5 shipped with the PostGIS bundle. Recheck the installed PostgreSQL/PostGIS bundle and extension versions on the target server. Keep the `PC_MakePoint` defect documented until independently resolved and tested; patterns 02–04 are roadmap items.
+
+## License
+
+MIT — see [LICENSE](LICENSE). PostgreSQL, PostGIS, pgPointCloud, PDAL, and datasets retain their own terms.
