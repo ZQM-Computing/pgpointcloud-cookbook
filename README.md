@@ -28,6 +28,10 @@ Engineers who store LiDAR in Postgres and query it as patches.
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - pgpointcloud 1.2.5 (PostGIS bundle)
